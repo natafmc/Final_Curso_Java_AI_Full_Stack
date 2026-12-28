@@ -86,6 +86,37 @@ class ReservaControllerTest {
     }
 
     @Test
+    void registrarJsonInvalido_Devuelve400() throws Exception {
+        mockMvc.perform(post("/api/reservas")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"cliente\":{\"id\":},\"detalles\":[]}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void registrarClienteSinId_Devuelve400() throws Exception {
+        mockMvc.perform(post("/api/reservas")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"cliente":{},"detalles":[{"libro":{"id":3}}]}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors['cliente.id']").exists());
+    }
+
+    @Test
+    void registrarLibroSinIdEnDetalle_Devuelve400() throws Exception {
+        mockMvc.perform(post("/api/reservas")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"cliente":{"id":1},"detalles":[{"libro":{}}]}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors['detalles[0].libro.id']").exists());
+    }
+
+    @Test
     void registrarLibroNuloEnDetalle_Devuelve400() throws Exception {
         mockMvc.perform(post("/api/reservas")
                         .contentType(MediaType.APPLICATION_JSON)

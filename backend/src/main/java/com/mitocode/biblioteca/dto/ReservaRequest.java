@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Positive;
 import java.util.List;
 
 public record ReservaRequest(
-        @NotNull(message = "el cliente es obligatorio") ClienteRef cliente,
+        @NotNull(message = "el cliente es obligatorio") @Valid ClienteRef cliente,
         @NotNull(message = "los detalles son obligatorios")
         @NotEmpty(message = "la reserva debe tener al menos un libro")
         List<@Valid DetalleReservaRef> detalles
@@ -17,7 +17,7 @@ public record ReservaRequest(
     }
 
     public record DetalleReservaRef(
-            @NotNull(message = "el libro es obligatorio") LibroRef libro
+            @NotNull(message = "el libro es obligatorio") @Valid LibroRef libro
     ) {
     }
 

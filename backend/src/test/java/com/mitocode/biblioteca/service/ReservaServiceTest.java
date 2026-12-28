@@ -82,8 +82,8 @@ class ReservaServiceTest {
     @Test
     void registrarReservaValida_CreaReserva_Y_MarcaLibrosNoDisponibles() {
         when(clienteRepository.findById(1L)).thenReturn(Optional.of(cliente));
-        when(libroRepository.findById(3L)).thenReturn(Optional.of(libro1));
-        when(libroRepository.findById(7L)).thenReturn(Optional.of(libro2));
+        when(libroRepository.findByIdParaReserva(3L)).thenReturn(Optional.of(libro1));
+        when(libroRepository.findByIdParaReserva(7L)).thenReturn(Optional.of(libro2));
         when(reservaRepository.save(any(Reserva.class))).thenAnswer(inv -> {
             Reserva r = inv.getArgument(0);
             r.setId(10L);
@@ -124,7 +124,7 @@ class ReservaServiceTest {
     @Test
     void registrarReserva_LibroNoExiste_Lanza404() {
         when(clienteRepository.findById(1L)).thenReturn(Optional.of(cliente));
-        when(libroRepository.findById(404L)).thenReturn(Optional.empty());
+        when(libroRepository.findByIdParaReserva(404L)).thenReturn(Optional.empty());
 
         ResourceNotFoundException ex = assertThrows(ResourceNotFoundException.class,
                 () -> reservaService.registrar(request(List.of(404L))));
@@ -137,7 +137,7 @@ class ReservaServiceTest {
     void registrarReserva_LibroNoDisponible_Lanza409() {
         libro1.setDisponible(false);
         when(clienteRepository.findById(1L)).thenReturn(Optional.of(cliente));
-        when(libroRepository.findById(3L)).thenReturn(Optional.of(libro1));
+        when(libroRepository.findByIdParaReserva(3L)).thenReturn(Optional.of(libro1));
 
         BusinessException ex = assertThrows(BusinessException.class,
                 () -> reservaService.registrar(request(List.of(3L))));

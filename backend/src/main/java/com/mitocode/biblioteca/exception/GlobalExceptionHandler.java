@@ -2,12 +2,15 @@ package com.mitocode.biblioteca.exception;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
@@ -30,6 +33,28 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ApiError> handleBusiness(BusinessException ex) {
         return build(HttpStatus.CONFLICT, ex.getMessage(), null);
+    }
+
+    /** Restricción única violada (ej: cédula o ISBN duplicado) → 409. */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ApiError> handleDataIntegrity(DataIntegrityViolationException ex) {
+        String detail = ex.getMessage();
+        if (detail != null && detail.contains("duplicate key")) {
+            return build(HttpStatus.CONFLICT, "Ya existe un registro con esos datos únicos", null);
+        }
+        return build(HttpStatus.CONFLICT, "Violación de integridad de datos", null);
+    }
+
+    /** JSON malformado o tipo de body inválido → 400. */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiError> handleNotReadable(HttpMessageNotReadableException ex) {
+        return build(HttpStatus.BAD_REQUEST, "JSON inválido en el request", null);
+    }
+
+    /** Ruta inexistente → 404. */
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ApiError> handleNoResource(NoResourceFoundException ex) {
+        return build(HttpStatus.NOT_FOUND, "Recurso no encontrado: " + ex.getResourcePath(), null);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

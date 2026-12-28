@@ -50,7 +50,7 @@ public class ReservaService {
 
         for (ReservaRequest.DetalleReservaRef detalleRef : request.detalles()) {
             Long libroId = detalleRef.libro().id();
-            Libro libro = libroRepository.findById(libroId)
+            Libro libro = libroRepository.findByIdParaReserva(libroId)
                     .orElseThrow(() -> new ResourceNotFoundException("Libro no encontrado: id=" + libroId));
             if (!libro.isDisponible()) {
                 throw new BusinessException("Libro no disponible: id=" + libroId);
