@@ -65,7 +65,7 @@ Desarrollar una aplicación Full Stack de reserva de libros:
 
 ## 3. Decisiones tomadas
 
-1. **Base de datos:** Supabase (no Docker local).
+1. **Base de datos:** Supabase para la entrega; para desarrollo e integración local se usó PostgreSQL 17 en Docker (mismo driver/SQL).
    - Connection string como **variable de entorno local**; nunca commiteado.
 2. **Repositorio:** monorepo único (`backend/`, `frontend/`, `docs/`).
 3. **Specs y Agentes:** en `docs/specs/` y `docs/agents/`, commiteados **antes** de implementar (la consigna exige que la Spec se cree antes de implementar la funcionalidad).
@@ -104,55 +104,60 @@ TAREA_IA/
 
 ## 5. Fases de trabajo
 
-### Fase 0 — Andamiaje
-- [ ] `git init` + `.gitignore` completo (sin secretos, `target/`, `node_modules/`, IDE).
-- [ ] `backend/` con Spring Initializr: web, validation, data-jpa, postgresql → parent `4.2.1`.
-- [ ] `frontend/` con `ng new --routing --style=css`.
-- [ ] Commit inicial.
+### Fase 0 — Andamiaje ✅ (28/12/2026)
+- [x] `git init` + `.gitignore` completo (sin secretos, `target/`, `node_modules/`, IDE).
+- [x] `backend/` con Spring Initializr: web, validation, data-jpa, postgresql → parent `4.2.1`.
+- [x] `frontend/` con `ng new --routing --style=css` (Angular 22.3.4, zoneless + vitest).
+- [x] Commits iniciales.
 
-### Fase 1 — Specs y Agentes (ANTES del código funcional)
-- [ ] `docs/specs/spec-reserva.md`:
+### Fase 1 — Specs y Agentes (ANTES del código funcional) ✅ (28/12/2026)
+- [x] `docs/specs/spec-reserva.md`:
   - objetivo, actores, flujo (elegir cliente → seleccionar ≥1 libro disponible → confirmar)
   - modelo de datos y endpoints (`POST /api/reservas`, `GET /api/reservas`, `GET /api/reservas/cliente/{id}`)
   - validaciones (`@NotNull`, ≥1 detalle, libro disponible), errores (400/404/409), criterios de aceptación
-- [ ] `docs/agents/backend-reviewer-agent.md`:
+- [x] `docs/agents/backend-reviewer-agent.md`:
   - rol (revisor backend Spring Boot), convenciones (capas controller→service→repository, DTOs, sin lógica en controllers)
   - checklist: validación, excepciones, transacciones en reserva, sin secretos, API REST correcta
-- [ ] Commit de specs (evidencia de creación previa).
+- [x] Commit de specs (commit `d2aa6d8`, previo a todo el código funcional).
 
-### Fase 2 — Backend Spring Boot 4.2
-- [ ] Entidades JPA con relaciones (5 entidades de la tabla §1).
-- [ ] DTOs de entrada/salida + mapper manual simple (sin MapStruct).
-- [ ] Services con `@Transactional`:
+### Fase 2 — Backend Spring Boot 4.2 ✅ (28/12/2026)
+- [x] Entidades JPA con relaciones (5 entidades de la tabla §1).
+- [x] DTOs de entrada/salida + mapper manual simple (sin MapStruct).
+- [x] Services con `@Transactional`:
   - CRUD Libro / Cliente / Categoría
   - `registrarReserva(dto)`: valida cliente, ≥1 detalle, libros existentes y disponibles; crea Reserva + detalles en una transacción
   - `listarReservas()` (fecha, cliente, libros) y `reservasPorCliente(id)`
-- [ ] Controllers REST bajo `/api/...` con `@Valid`.
-- [ ] `GlobalExceptionHandler` (`@RestControllerAdvice`): 400 (detalles de validación), 404 (`ResourceNotFound`), 409 (regla de negocio), 500.
-- [ ] `application.yml` con `${DB_URL}`, `${DB_USER}`, `${DB_PASSWORD}` — sin valores reales en git. CORS para `http://localhost:4200`.
-- [ ] Tests: MockMvc CRUD de libros + reserva happy path + reserva sin libros → 400.
+- [x] Controllers REST bajo `/api/...` con `@Valid`.
+- [x] `GlobalExceptionHandler` (`@RestControllerAdvice`): 400 (validación + JSON malformado), 404 (`ResourceNotFound` + rutas inexistentes), 409 (regla de negocio + duplicados FK), 500.
+- [x] `application.properties` con `${DB_URL}`, `${DB_USER}`, `${DB_PASSWORD}` — sin valores reales en git. CORS para `http://localhost:4200`.
+- [x] Tests: **13/13 en verde** (contrato HTTP de reserva, validación anidada, servicio con mocks, contexto).
+- [x] **Revisión con el Agente IA** (`docs/agents/backend-reviewer-agent.md`): ⚠️ aprobado con 4 hallazgos → corregidos (`@Valid` en cascada ×3, bloqueo pesimista anti-carrera).
 
-### Fase 3 — Base de datos (Supabase)
-- [ ] Crear proyecto Supabase → connection string como variable de entorno local.
-- [ ] `docs/schema.sql` (o `ddl-auto: update`) + seed de categorías/libros de ejemplo.
-- [ ] README: cómo configurar la DB.
+### Fase 3 — Base de datos ✅ (28/12/2026 — parcial: Docker local)
+- [x] Para integración local: PostgreSQL 17 en Docker (`biblioteca-pg`), variables `DB_URL/DB_USER/DB_PASSWORD` en el entorno (no en git).
+- [x] `docs/schema.sql` (o `ddl-auto: update`) + seed de ejemplo (opcional).
+- [x] README: cómo configurar la DB (Supabase y local).
+- [ ] **Pendiente entrega:** crear proyecto Supabase y usar su connection string (variables locales).
 
-### Fase 4 — Frontend Angular 22.3
-- [ ] `core/`: modelos TS, servicios `HttpClient` por entidad, interceptor de errores.
-- [ ] Pantallas:
+### Fase 4 — Frontend Angular 22.3 ✅ (28/12/2026)
+- [x] `core/`: modelos TS, servicios `HttpClient` por entidad, manejo de errores en `api.service.ts`.
+- [x] Pantallas:
   - **Libros:** tabla + crear/editar/eliminar (selector de categoría, flag disponible)
   - **Clientes:** CRUD (nombres, apellidos, cédula, email)
   - **Categorías:** CRUD (nombre, descripción, estado)
   - **Nueva Reserva:** selector de cliente + checklist de libros disponibles
   - **Listado de Reservas:** fecha, cliente, libros reservados (+ filtro por cliente)
-- [ ] Routing + menú; estilos CSS puros (sin librerías externas).
+- [x] Routing + menú; estilos CSS puros (sin librerías externas).
+- [x] Build de producción OK (329 kB) y tests **2/2 en verde** (vitest).
 
-### Fase 5 — Integración y verificación
-- [ ] End-to-end: categoría → libro → cliente → reserva de 2+ libros → listado → reservas por cliente.
-- [ ] Corregir CORS, validaciones y manejo de errores.
+### Fase 5 — Integración y verificación ✅ (28/12/2026)
+- [x] End-to-end por API: categoría → 2 libros → cliente → reserva de 2 libros → listado → reservas por cliente → **27+ checks PASS** (incluye 400/404/409, cascada `@Valid`, JSON malformado, cédula duplicada, DELETE protegido por FK → 409).
+- [x] Corregidos: CORS, validaciones anidadas, manejo de errores (409/400/404), carrera de disponibilidad.
 
 ### Fase 6 — Entrega
-- [ ] `README.md`: requisitos (JDK 17, Maven, Node 22), setup Supabase, `mvn spring-boot:run`, `ng serve`, estructura, specs/agentes.
+- [x] `README.md`: requisitos (JDK 17, Maven wrapper, Node 22+), setup DB, `mvnw spring-boot:run`, `ng serve`, estructura, specs/agentes.
+- [ ] Smoke test de la UI en navegador (`ng serve` + flujo completo por pantalla).
+- [ ] Cambio a Supabase (variables locales con connection string real).
 - [ ] Revisión final de `.gitignore` + búsqueda de secretos antes de cada commit.
 - [ ] Repo **público** (GitHub) → enlace a `cursos@mitocodenetwork.com`.
 
@@ -182,4 +187,4 @@ TAREA_IA/
 
 ---
 
-*Plan elaborado antes de iniciar la implementación. Estado actual: ✅ plan documentado — pendiente Fase 0.*
+*Plan elaborado antes de iniciar la implementación (28/12/2026). Estado actual: ✅ Fases 0–5 completadas — pendiente Fase 6 (Supabase, smoke UI, repo público).* 
