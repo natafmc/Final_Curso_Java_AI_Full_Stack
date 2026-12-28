@@ -1,0 +1,68 @@
+<h2>Clientes</h2>
+
+@if (error()) { <p class="alerta error">{{ error() }}</p> }
+@if (mensaje()) { <p class="alerta ok">{{ mensaje() }}</p> }
+
+<form (ngSubmit)="guardar()" class="formulario">
+  <h3>{{ editandoId() === null ? 'Nuevo cliente' : 'Editar cliente #' + editandoId() }}</h3>
+
+  <div class="fila">
+    <label>
+      Nombres *
+      <input formControlName="nombres" />
+    </label>
+    <label>
+      Apellidos *
+      <input formControlName="apellidos" />
+    </label>
+  </div>
+
+  <div class="fila">
+    <label>
+      Cédula *
+      <input formControlName="cedula" />
+    </label>
+    <label>
+      Email
+      <input formControlName="email" type="email" placeholder="cliente@correo.com" />
+    </label>
+  </div>
+
+  <div class="acciones">
+    <button type="submit" [disabled]="form.invalid">Guardar</button>
+    @if (editandoId() !== null) {
+      <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+    }
+  </div>
+</form>
+
+<h3>Listado</h3>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombres</th>
+      <th>Apellidos</th>
+      <th>Cédula</th>
+      <th>Email</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (c of clientes(); track c.id) {
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.nombres }}</td>
+        <td>{{ c.apellidos }}</td>
+        <td>{{ c.cedula }}</td>
+        <td>{{ c.email || '—' }}</td>
+        <td class="acciones">
+          <button type="button" (click)="editar(c)">Editar</button>
+          <button type="button" class="peligro" (click)="eliminar(c.id)">Eliminar</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="6">No hay clientes registrados.</td></tr>
+    }
+  </tbody>
+</table>

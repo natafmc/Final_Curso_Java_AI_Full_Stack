@@ -1,0 +1,46 @@
+<h2>Reservas registradas</h2>
+
+@if (error()) { <p class="alerta error">{{ error() }}</p> }
+
+<div class="filtros">
+  <label>
+    Filtrar por cliente:
+    <select [formControl]="filtroCliente">
+      <option value="todos">Todos los clientes</option>
+      @for (c of clientes(); track c.id) {
+        <option [ngValue]="c.id">{{ c.nombres }} {{ c.apellidos }} — {{ c.cedula }}</option>
+      }
+    </select>
+  </label>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Fecha</th>
+      <th>Cliente</th>
+      <th>Libros reservados</th>
+      <th>Cantidad</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (r of reservas(); track r.id) {
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.fechaReserva }}</td>
+        <td>{{ r.cliente.nombres }} {{ r.cliente.apellidos }}<br /><small>{{ r.cliente.cedula }}</small></td>
+        <td>
+          <ul class="lista-libros">
+            @for (d of r.detalles; track d.id) {
+              <li>{{ d.libro.titulo }} — {{ d.libro.autor }}</li>
+            }
+          </ul>
+        </td>
+        <td>{{ r.detalles.length }}</td>
+      </tr>
+    } @empty {
+      <tr><td colspan="5">No hay reservas registradas.</td></tr>
+    }
+  </tbody>
+</table>

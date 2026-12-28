@@ -1,0 +1,83 @@
+<h2>Libros</h2>
+
+@if (error()) { <p class="alerta error">{{ error() }}</p> }
+@if (mensaje()) { <p class="alerta ok">{{ mensaje() }}</p> }
+
+<form (ngSubmit)="guardar()" class="formulario">
+  <h3>{{ editandoId() === null ? 'Nuevo libro' : 'Editar libro #' + editandoId() }}</h3>
+
+  <div class="fila">
+    <label>
+      Título *
+      <input formControlName="titulo" />
+    </label>
+    <label>
+      Autor *
+      <input formControlName="autor" />
+    </label>
+  </div>
+
+  <div class="fila">
+    <label>
+      ISBN *
+      <input formControlName="isbn" />
+    </label>
+    <label>
+      Categoría *
+      <select formControlName="categoriaId">
+        <option [ngValue]="null" disabled>Seleccione una categoría</option>
+        @for (c of categorias(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nombre }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <label class="checkbox">
+    <input type="checkbox" formControlName="disponible" /> Disponible para reserva
+  </label>
+
+  <div class="acciones">
+    <button type="submit" [disabled]="form.invalid">Guardar</button>
+    @if (editandoId() !== null) {
+      <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+    }
+  </div>
+
+  @if (categorias().length === 0) {
+    <p class="aviso">Primero crea una categoría para poder registrar libros.</p>
+  }
+</form>
+
+<h3>Listado</h3>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Título</th>
+      <th>Autor</th>
+      <th>ISBN</th>
+      <th>Categoría</th>
+      <th>Disponible</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (l of libros(); track l.id) {
+      <tr>
+        <td>{{ l.id }}</td>
+        <td>{{ l.titulo }}</td>
+        <td>{{ l.autor }}</td>
+        <td>{{ l.isbn }}</td>
+        <td>{{ l.categoria.nombre }}</td>
+        <td>{{ l.disponible ? 'Sí' : 'No' }}</td>
+        <td class="acciones">
+          <button type="button" (click)="editar(l)">Editar</button>
+          <button type="button" class="peligro" (click)="eliminar(l.id)">Eliminar</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="7">No hay libros registrados.</td></tr>
+    }
+  </tbody>
+</table>

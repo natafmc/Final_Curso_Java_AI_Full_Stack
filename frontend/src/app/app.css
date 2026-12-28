@@ -1,0 +1,48 @@
+.cabecera {
+  background: #1a3a5c;
+  color: #fff;
+  padding: 1rem 1.5rem;
+}
+
+.cabecera h1 {
+  margin: 0 0 0.6rem;
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.cabecera nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cabecera nav a {
+  color: #dbe7f3;
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.93rem;
+}
+
+.cabecera nav a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.cabecera nav a.activo {
+  background: #fff;
+  color: #1a3a5c;
+  font-weight: 600;
+}
+
+.cabecera nav a.destacado {
+  background: #e67e22;
+  color: #fff;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: #667;
+}

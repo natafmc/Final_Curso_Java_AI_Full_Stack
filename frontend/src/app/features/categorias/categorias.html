@@ -1,0 +1,58 @@
+<h2>Categorías</h2>
+
+@if (error()) { <p class="alerta error">{{ error() }}</p> }
+@if (mensaje()) { <p class="alerta ok">{{ mensaje() }}</p> }
+
+<form (ngSubmit)="guardar()" class="formulario">
+  <h3>{{ editandoId() === null ? 'Nueva categoría' : 'Editar categoría #' + editandoId() }}</h3>
+
+  <label>
+    Nombre *
+    <input formControlName="nombre" placeholder="Ej: Programación" />
+  </label>
+
+  <label>
+    Descripción
+    <input formControlName="descripcion" placeholder="Opcional" />
+  </label>
+
+  <label class="checkbox">
+    <input type="checkbox" formControlName="estado" /> Categoría activa
+  </label>
+
+  <div class="acciones">
+    <button type="submit" [disabled]="form.invalid">Guardar</button>
+    @if (editandoId() !== null) {
+      <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+    }
+  </div>
+</form>
+
+<h3>Listado</h3>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (c of categorias(); track c.id) {
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.descripcion || '—' }}</td>
+        <td>{{ c.estado ? 'Activa' : 'Inactiva' }}</td>
+        <td class="acciones">
+          <button type="button" (click)="editar(c)">Editar</button>
+          <button type="button" class="peligro" (click)="eliminar(c.id)">Eliminar</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="5">No hay categorías registradas.</td></tr>
+    }
+  </tbody>
+</table>

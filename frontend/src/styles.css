@@ -1,0 +1,203 @@
+/* Estilos globales — simple y funcional (la consigna no exige diseño complejo) */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #f5f6f8;
+  color: #222;
+}
+
+h1, h2, h3 {
+  color: #1a3a5c;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+/* ---- Tablas ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+th, td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid #e3e6ea;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #1a3a5c;
+  color: #fff;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background: #f7f9fb;
+}
+
+/* ---- Formularios ---- */
+.formulario {
+  background: #fff;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #e3e6ea;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 720px;
+}
+
+.formulario .fila {
+  display: flex;
+  gap: 1rem;
+}
+
+.formulario label,
+.filtros label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+input,
+select {
+  padding: 0.45rem 0.5rem;
+  border: 1px solid #b9c2cc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #4a90d9;
+  border-color: #4a90d9;
+}
+
+label.checkbox,
+.check-libro {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem !important;
+}
+
+fieldset {
+  border: 1px solid #b9c2cc;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+legend {
+  font-weight: 600;
+  color: #1a3a5c;
+}
+
+/* ---- Botones ---- */
+button {
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-radius: 4px;
+  background: #1a3a5c;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+button:hover:not(:disabled) {
+  background: #2c5f8f;
+}
+
+button:disabled {
+  background: #9aa7b4;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  background: #6b7785;
+}
+
+button.peligro {
+  background: #b3392f;
+}
+
+button.peligro:hover:not(:disabled) {
+  background: #d04a3f;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* ---- Mensajes ---- */
+.alerta {
+  padding: 0.55rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.92rem;
+}
+
+.alerta.error {
+  background: #fdecea;
+  border: 1px solid #e6a8a2;
+  color: #8f2b23;
+}
+
+.alerta.ok {
+  background: #e9f7ee;
+  border: 1px solid #a9d9ba;
+  color: #1e6b38;
+}
+
+.aviso {
+  background: #fff7e0;
+  border: 1px solid #eadfa8;
+  color: #7a6412;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+/* ---- Listas ---- */
+.lista-libros {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.lista-libros li {
+  margin-bottom: 0.15rem;
+}
+
+.filtros {
+  margin-bottom: 1rem;
+  max-width: 420px;
+}
+
+.contador {
+  font-size: 0.88rem;
+  color: #555;
+}
+
+.resultado {
+  background: #fff;
+  border: 1px solid #a9d9ba;
+  border-left: 4px solid #1e6b38;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  border-radius: 4px;
+}

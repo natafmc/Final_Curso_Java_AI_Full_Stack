@@ -1,0 +1,62 @@
+<h2>Nueva reserva</h2>
+
+@if (error()) { <p class="alerta error">{{ error() }}</p> }
+@if (mensaje()) { <p class="alerta ok">{{ mensaje() }}</p> }
+
+<form (ngSubmit)="registrar()" class="formulario">
+  <label>
+    Cliente *
+    <select formControlName="clienteId">
+      <option [ngValue]="null" disabled>Seleccione un cliente</option>
+      @for (c of clientes(); track c.id) {
+        <option [ngValue]="c.id">{{ c.nombres }} {{ c.apellidos }} — {{ c.cedula }}</option>
+      }
+    </select>
+  </label>
+
+  <fieldset>
+    <legend>Libros disponibles *</legend>
+
+    @if (librosDisponibles().length === 0) {
+      <p class="aviso">No hay libros disponibles para reserva.</p>
+    }
+
+    @for (l of librosDisponibles(); track l.id) {
+      <label class="check-libro">
+        <input
+          type="checkbox"
+          [checked]="estaSeleccionado(l.id)"
+          (change)="alternarLibro(l.id, $any($event.target).checked)"
+        />
+        <span>
+          <strong>{{ l.titulo }}</strong> — {{ l.autor }}
+          <small>({{ l.categoria.nombre }} · ISBN {{ l.isbn }})</small>
+        </span>
+      </label>
+    }
+  </fieldset>
+
+  <div class="acciones">
+    <button type="submit" [disabled]="form.invalid">Registrar reserva</button>
+    <span class="contador">
+      {{ (form.controls.libroIds.value ?? []).length }} libro(s) seleccionado(s)
+    </span>
+  </div>
+</form>
+
+@if (reservaCreada(); as reserva) {
+  <div class="resultado">
+    <h3>Reserva registrada</h3>
+    <p><strong>Fecha:</strong> {{ reserva.fechaReserva }}</p>
+    <p>
+      <strong>Cliente:</strong>
+      {{ reserva.cliente.nombres }} {{ reserva.cliente.apellidos }} ({{ reserva.cliente.cedula }})
+    </p>
+    <p><strong>Libros:</strong></p>
+    <ul>
+      @for (d of reserva.detalles; track d.id) {
+        <li>{{ d.libro.titulo }} — {{ d.libro.autor }}</li>
+      }
+    </ul>
+  </div>
+}
