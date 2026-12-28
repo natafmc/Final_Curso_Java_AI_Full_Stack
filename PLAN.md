@@ -137,7 +137,8 @@ TAREA_IA/
 - [x] Para integración local: PostgreSQL 17 en Docker (`biblioteca-pg`), variables `DB_URL/DB_USER/DB_PASSWORD` en el entorno (no en git).
 - [x] `docs/schema.sql` (o `ddl-auto: update`) + seed de ejemplo (opcional).
 - [x] README: cómo configurar la DB (Supabase y local).
-- [ ] **Pendiente entrega:** crear proyecto Supabase y usar su connection string (variables locales).
+- [x] **Pendiente entrega:** crear proyecto Supabase y usar su connection string (variables locales).
+- [x] **Hecho (28/12/2026):** proyecto Supabase `biblioteca` (us-west-2) conectado vía transaction pooler IPv4 (`prepareThreshold=0`, usuario `postgres.<ref>`) — E2E completo en la nube: **22/22 PASS**.
 
 ### Fase 4 — Frontend Angular 22.3 ✅ (28/12/2026)
 - [x] `core/`: modelos TS, servicios `HttpClient` por entidad, manejo de errores en `api.service.ts`.
@@ -157,9 +158,9 @@ TAREA_IA/
 ### Fase 6 — Entrega
 - [x] `README.md`: requisitos (JDK 17, Maven wrapper, Node 22+), setup DB, `mvnw spring-boot:run`, `ng serve`, estructura, specs/agentes.
 - [ ] Smoke test de la UI en navegador (`ng serve` + flujo completo por pantalla).
-- [ ] Cambio a Supabase (variables locales con connection string real).
-- [ ] Revisión final de `.gitignore` + búsqueda de secretos antes de cada commit.
-- [ ] Repo **público** (GitHub) → enlace a `cursos@mitocodenetwork.com`.
+- [x] Cambio a Supabase (variables locales con connection string real) — E2E 22/22 PASS en la nube.
+- [x] Revisión final de `.gitignore` + búsqueda de secretos antes de cada commit.
+- [x] Repo **público** (GitHub): https://github.com/patoCode/TAREA_IA — el envío del enlace a `cursos@mitocodenetwork.com` lo realiza el estudiante (prohibido enviar desde el asistente).
 
 ---
 
@@ -187,4 +188,4 @@ TAREA_IA/
 
 ---
 
-*Plan elaborado antes de iniciar la implementación (28/12/2026). Estado actual: ✅ Fases 0–5 completadas — pendiente Fase 6 (Supabase, smoke UI, repo público).* 
+*Plan elaborado antes de iniciar la implementación (28/12/2026). Estado actual: ✅ Fases 0–5 completadas + Supabase en la nube (E2E 22/22) + repo público — pendiente smoke de UI.* 

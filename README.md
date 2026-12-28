@@ -33,14 +33,20 @@ Trabajo final del curso **Java AI Full Stack (MITOCODE)**: aplicación Full Stac
 ## 1. Configurar la base de datos (Supabase)
 
 1. Crea un proyecto en Supabase.
-2. En **Project Settings → Database**, copia el *Connection string* (modo **Session/IPv4 pooler**).
-3. Extrae los valores para las variables de entorno:
+2. En el Dashboard, haz clic en **Connect** (arriba) → elige **Transaction pooler** y copia la URI. Se ve así:
+3. Extrae los valores para las variables de entorno (ajusta `prepareThreshold=0`, requerido por el pooler en modo transacción):
 
 ```
-DB_URL=jdbc:postgresql://<host>:<port>/<db>?sslmode=require
-DB_USER=<usuario>
+DB_URL=jdbc:postgresql://aws-0-<INDEX>-<REGION>.pooler.supabase.com:6543/postgres?sslmode=require&prepareThreshold=0
+DB_USER=postgres.<PROJECT-REF>
 DB_PASSWORD=<password>
 ```
+
+> ⚠️ Detalles importantes (verificado en producción):
+> - En el **pooler** el usuario **no** es `postgres`, sino `postgres.<PROJECT-REF>` (ej: `postgres.qmibhtjxlmytktvtlpho`).
+> - El host del pooler **no se puede deducir de la región** (`[INDEX]` es un índice de clúster): cópialo siempre del diálogo *Connect*.
+> - `prepareThreshold=0` desactiva prepared statements, que el pooler en modo transacción no soporta.
+> - La *direct connection* (`db.<ref>.supabase.co`) es **IPv6-only** en el plan gratuito: si tu red no tiene IPv6, usa el pooler.
 
 > ⚠️ **Nunca** subas estas credenciales al repositorio. Guárdalas solo en tu entorno local.
 
