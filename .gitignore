@@ -1,0 +1,40 @@
+# ---- Backend (Maven / Spring Boot) ----
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+!frontend/**/angular.json
+
+# ---- Frontend (Angular / Node) ----
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.sass-cache/
+frontend/coverage/
+npm-debug.log*
+
+# ---- Secrets / entorno (NUNCA subir) ----
+.env
+.env.*
+*.secret.yml
+*.secret.yaml
+application-local.yml
+application-local.properties
+supabase-credentials*
+
+# ---- IDE ----
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+
+# ---- SO ----
+.DS_Store
+Thumbs.db
+
+# ---- Logs y temporales ----
+*.log
+*.tmp
