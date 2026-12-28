@@ -1,0 +1,11 @@
+package com.mitocode.biblioteca.repository;
+
+import com.mitocode.biblioteca.entity.Reserva;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface ReservaRepository extends JpaRepository<Reserva, Long> {
+
+    List<Reserva> findByClienteIdOrderByFechaReservaDesc(Long clienteId);
+}

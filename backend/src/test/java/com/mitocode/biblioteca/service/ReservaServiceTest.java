@@ -1,0 +1,155 @@
+package com.mitocode.biblioteca.service;
+
+import com.mitocode.biblioteca.dto.ReservaRequest;
+import com.mitocode.biblioteca.dto.ReservaResponse;
+import com.mitocode.biblioteca.entity.Categoria;
+import com.mitocode.biblioteca.entity.Cliente;
+import com.mitocode.biblioteca.entity.Libro;
+import com.mitocode.biblioteca.entity.Reserva;
+import com.mitocode.biblioteca.exception.BusinessException;
+import com.mitocode.biblioteca.exception.ResourceNotFoundException;
+import com.mitocode.biblioteca.repository.ClienteRepository;
+import com.mitocode.biblioteca.repository.LibroRepository;
+import com.mitocode.biblioteca.repository.ReservaRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class ReservaServiceTest {
+
+    @Mock
+    private ReservaRepository reservaRepository;
+    @Mock
+    private ClienteRepository clienteRepository;
+    @Mock
+    private LibroRepository libroRepository;
+
+    private ReservaService reservaService;
+
+    private Cliente cliente;
+    private Libro libro1;
+    private Libro libro2;
+
+    @BeforeEach
+    void setUp() {
+        reservaService = new ReservaService(reservaRepository, clienteRepository, libroRepository);
+
+        cliente = new Cliente();
+        cliente.setId(1L);
+        cliente.setNombres("Ana");
+        cliente.setApellidos("Pérez");
+        cliente.setCedula("1712345678");
+        cliente.setEmail("ana@mail.com");
+
+        libro1 = libro(3L, "Clean Code");
+        libro2 = libro(7L, "El Príncipe");
+    }
+
+    private Libro libro(Long id, String titulo) {
+        Libro l = new Libro();
+        l.setId(id);
+        l.setTitulo(titulo);
+        l.setAutor("Autor");
+        l.setIsbn("ISBN-" + id);
+        l.setDisponible(true);
+        Categoria cat = new Categoria();
+        cat.setId(1L);
+        cat.setNombre("Programación");
+        l.setCategoria(cat);
+        return l;
+    }
+
+    private ReservaRequest request(List<Long> libroIds) {
+        return new ReservaRequest(
+                new ReservaRequest.ClienteRef(1L),
+                libroIds.stream()
+                        .map(id -> new ReservaRequest.DetalleReservaRef(new ReservaRequest.LibroRef(id)))
+                        .toList());
+    }
+
+    @Test
+    void registrarReservaValida_CreaReserva_Y_MarcaLibrosNoDisponibles() {
+        when(clienteRepository.findById(1L)).thenReturn(Optional.of(cliente));
+        when(libroRepository.findById(3L)).thenReturn(Optional.of(libro1));
+        when(libroRepository.findById(7L)).thenReturn(Optional.of(libro2));
+        when(reservaRepository.save(any(Reserva.class))).thenAnswer(inv -> {
+            Reserva r = inv.getArgument(0);
+            r.setId(10L);
+            return r;
+        });
+
+        ReservaResponse response = reservaService.registrar(request(List.of(3L, 7L)));
+
+        assertNotNull(response.id());
+        assertEquals(LocalDate.now(), response.fechaReserva());
+        assertEquals(1L, response.cliente().id());
+        assertEquals("Ana", response.cliente().nombres());
+        assertEquals(2, response.detalles().size());
+
+        // R2/R4: ambos libros quedan no disponibles
+        assertFalse(libro1.isDisponible());
+        assertFalse(libro2.isDisponible());
+
+        // La reserva se guardó con los detalles asociados
+        ArgumentCaptor<Reserva> captor = ArgumentCaptor.forClass(Reserva.class);
+        verify(reservaRepository).save(captor.capture());
+        assertEquals(2, captor.getValue().getDetalles().size());
+    }
+
+    @Test
+    void registrarReserva_ClienteNoExiste_Lanza404() {
+        when(clienteRepository.findById(99L)).thenReturn(Optional.empty());
+
+        ResourceNotFoundException ex = assertThrows(ResourceNotFoundException.class,
+                () -> reservaService.registrar(new ReservaRequest(
+                        new ReservaRequest.ClienteRef(99L),
+                        List.of(new ReservaRequest.DetalleReservaRef(new ReservaRequest.LibroRef(3L))))));
+
+        assertTrue(ex.getMessage().contains("Cliente no encontrado"));
+        verify(reservaRepository, never()).save(any());
+    }
+
+    @Test
+    void registrarReserva_LibroNoExiste_Lanza404() {
+        when(clienteRepository.findById(1L)).thenReturn(Optional.of(cliente));
+        when(libroRepository.findById(404L)).thenReturn(Optional.empty());
+
+        ResourceNotFoundException ex = assertThrows(ResourceNotFoundException.class,
+                () -> reservaService.registrar(request(List.of(404L))));
+
+        assertTrue(ex.getMessage().contains("Libro no encontrado"));
+        verify(reservaRepository, never()).save(any());
+    }
+
+    @Test
+    void registrarReserva_LibroNoDisponible_Lanza409() {
+        libro1.setDisponible(false);
+        when(clienteRepository.findById(1L)).thenReturn(Optional.of(cliente));
+        when(libroRepository.findById(3L)).thenReturn(Optional.of(libro1));
+
+        BusinessException ex = assertThrows(BusinessException.class,
+                () -> reservaService.registrar(request(List.of(3L))));
+
+        assertTrue(ex.getMessage().contains("no disponible"));
+        verify(reservaRepository, never()).save(any());
+    }
+
+    @Test
+    void listarPorCliente_ClienteNoExiste_Lanza404() {
+        when(clienteRepository.existsById(99L)).thenReturn(false);
+
+        assertThrows(ResourceNotFoundException.class, () -> reservaService.listarPorCliente(99L));
+    }
+}
