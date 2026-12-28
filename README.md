@@ -46,6 +46,21 @@ DB_PASSWORD=<password>
 
 Opcional: ejecuta `docs/schema.sql` en el **SQL Editor** de Supabase para crear las tablas manualmente y cargar datos de ejemplo (si no, el backend las crea automáticamente con `ddl-auto=update`).
 
+### Alternativa: PostgreSQL local con Docker
+
+Si quieres probar sin crear el proyecto en Supabase:
+
+```bash
+docker run -d --name biblioteca-pg \
+  -e POSTGRES_DB=biblioteca -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres \
+  -p 5432:5432 postgres:17-alpine
+
+# y al arrancar el backend:
+$env:DB_URL="jdbc:postgresql://localhost:5432/biblioteca"
+$env:DB_USER="postgres"
+$env:DB_PASSWORD="postgres"
+```
+
 ## 2. Ejecutar el backend
 
 ```bash
@@ -92,10 +107,12 @@ cd frontend && npm test       # tests de Angular
 
 Los tests del backend usan **H2 en memoria** (perfil `test`) y no requieren Supabase.
 
+Estado: **backend 13/13 ✔** (contrato HTTP, validación anidada, servicio, contexto) · **frontend 2/2 ✔** (vitest).
+
 ## 5. Especificaciones y Agentes de IA
 
-- **Spec:** [`docs/specs/spec-reserva.md`](docs/specs/spec-reserva.md) — contrato del registro de reservas, creada *antes* de implementar la funcionalidad.
-- **Agente:** [`docs/agents/backend-reviewer-agent.md`](docs/agents/backend-reviewer-agent.md) — agente de revisión del backend con rol, convenciones y checklist aplicados durante el desarrollo.
+- **Spec:** [`docs/specs/spec-reserva.md`](docs/specs/spec-reserva.md) — contrato del registro de reservas, creada *antes* de implementar la funcionalidad (commit inicial del repo, previo al código).
+- **Agente:** [`docs/agents/backend-reviewer-agent.md`](docs/agents/backend-reviewer-agent.md) — agente de revisión del backend con rol, convenciones y checklist. Fue ejecutado durante el desarrollo: dictaminó *"aprobado con observaciones"* y sus 4 hallazgos fueron corregidos (`@Valid` en cascada en DTOs anidados, bloqueo pesimista contra la carrera de disponibilidad, mapeo 409/400/404 en el control global de excepciones).
 
 ## 6. Caso de uso rápido
 
