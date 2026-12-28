@@ -1,83 +1,148 @@
-<h2>Libros</h2>
+<h2 class="mb-4 text-2xl font-bold text-slate-800">Libros</h2>
 
-@if (error()) { <p class="alerta error">{{ error() }}</p> }
-@if (mensaje()) { <p class="alerta ok">{{ mensaje() }}</p> }
+@if (error()) {
+  <p class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700 ring-1 ring-inset ring-red-200">
+    {{ error() }}
+  </p>
+}
+@if (mensaje()) {
+  <p class="mb-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200">
+    {{ mensaje() }}
+  </p>
+}
 
-<form (ngSubmit)="guardar()" class="formulario">
-  <h3>{{ editandoId() === null ? 'Nuevo libro' : 'Editar libro #' + editandoId() }}</h3>
+<div class="grid gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+      {{ editandoId() === null ? 'Nuevo libro' : 'Editar libro #' + editandoId() }}
+    </h3>
 
-  <div class="fila">
-    <label>
-      Título *
-      <input formControlName="titulo" />
+    <label class="mb-3 block">
+      <span class="mb-1 block text-sm font-medium text-slate-700">Título *</span>
+      <input
+        formControlName="titulo"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+      />
     </label>
-    <label>
-      Autor *
-      <input formControlName="autor" />
-    </label>
-  </div>
 
-  <div class="fila">
-    <label>
-      ISBN *
-      <input formControlName="isbn" />
+    <label class="mb-3 block">
+      <span class="mb-1 block text-sm font-medium text-slate-700">Autor *</span>
+      <input
+        formControlName="autor"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+      />
     </label>
-    <label>
-      Categoría *
-      <select formControlName="categoriaId">
+
+    <label class="mb-3 block">
+      <span class="mb-1 block text-sm font-medium text-slate-700">ISBN *</span>
+      <input
+        formControlName="isbn"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+      />
+    </label>
+
+    <label class="mb-3 block">
+      <span class="mb-1 block text-sm font-medium text-slate-700">Categoría *</span>
+      <select
+        formControlName="categoriaId"
+        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+      >
         <option [ngValue]="null" disabled>Seleccione una categoría</option>
         @for (c of categorias(); track c.id) {
           <option [ngValue]="c.id">{{ c.nombre }}</option>
         }
       </select>
     </label>
-  </div>
 
-  <label class="checkbox">
-    <input type="checkbox" formControlName="disponible" /> Disponible para reserva
-  </label>
+    <label class="mb-4 flex items-center gap-2 text-sm text-slate-700">
+      <input type="checkbox" formControlName="disponible" class="h-4 w-4 rounded border-slate-300 text-emerald-600" />
+      Disponible para reserva
+    </label>
 
-  <div class="acciones">
-    <button type="submit" [disabled]="form.invalid">Guardar</button>
-    @if (editandoId() !== null) {
-      <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+    <div class="flex gap-2">
+      <button
+        type="submit"
+        [disabled]="form.invalid"
+        class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        Guardar
+      </button>
+      @if (editandoId() !== null) {
+        <button
+          type="button"
+          (click)="cancelar()"
+          class="rounded-lg bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-300"
+        >
+          Cancelar
+        </button>
+      }
+    </div>
+
+    @if (categorias().length === 0) {
+      <p class="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-200">
+        Primero crea una categoría para poder registrar libros.
+      </p>
     }
+  </form>
+
+  <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-200 px-5 py-3">
+      <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Listado</h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+          <tr>
+            <th class="px-5 py-3">ID</th>
+            <th class="px-5 py-3">Título</th>
+            <th class="px-5 py-3">Autor</th>
+            <th class="px-5 py-3">ISBN</th>
+            <th class="px-5 py-3">Categoría</th>
+            <th class="px-5 py-3">Disponible</th>
+            <th class="px-5 py-3">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (l of libros(); track l.id) {
+            <tr class="transition hover:bg-slate-50">
+              <td class="px-5 py-3 text-slate-500">{{ l.id }}</td>
+              <td class="px-5 py-3 font-medium text-slate-800">{{ l.titulo }}</td>
+              <td class="px-5 py-3 text-slate-600">{{ l.autor }}</td>
+              <td class="px-5 py-3 text-slate-600">{{ l.isbn }}</td>
+              <td class="px-5 py-3 text-slate-600">{{ l.categoria.nombre }}</td>
+              <td class="px-5 py-3">
+                @if (l.disponible) {
+                  <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200">Sí</span>
+                } @else {
+                  <span class="rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-200">No</span>
+                }
+              </td>
+              <td class="px-5 py-3">
+                <div class="flex gap-2">
+                  <button
+                    type="button"
+                    (click)="editar(l)"
+                    class="rounded-lg px-3 py-1.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200 transition hover:bg-emerald-50"
+                  >
+                    Editar
+                  </button>
+                  <button
+                    type="button"
+                    (click)="eliminar(l.id)"
+                    class="rounded-lg px-3 py-1.5 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-200 transition hover:bg-red-50"
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="px-5 py-8 text-center text-slate-400">No hay libros registrados.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   </div>
-
-  @if (categorias().length === 0) {
-    <p class="aviso">Primero crea una categoría para poder registrar libros.</p>
-  }
-</form>
-
-<h3>Listado</h3>
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Título</th>
-      <th>Autor</th>
-      <th>ISBN</th>
-      <th>Categoría</th>
-      <th>Disponible</th>
-      <th>Acciones</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (l of libros(); track l.id) {
-      <tr>
-        <td>{{ l.id }}</td>
-        <td>{{ l.titulo }}</td>
-        <td>{{ l.autor }}</td>
-        <td>{{ l.isbn }}</td>
-        <td>{{ l.categoria.nombre }}</td>
-        <td>{{ l.disponible ? 'Sí' : 'No' }}</td>
-        <td class="acciones">
-          <button type="button" (click)="editar(l)">Editar</button>
-          <button type="button" class="peligro" (click)="eliminar(l.id)">Eliminar</button>
-        </td>
-      </tr>
-    } @empty {
-      <tr><td colspan="7">No hay libros registrados.</td></tr>
-    }
-  </tbody>
-</table>
+</div>

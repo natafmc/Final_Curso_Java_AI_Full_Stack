@@ -1,19 +1,56 @@
-<header class="cabecera">
-  <h1>Sistema de Reserva de Libros — Biblioteca</h1>
-  <nav>
-    <a routerLink="/libros" routerLinkActive="activo">Libros</a>
-    <a routerLink="/clientes" routerLinkActive="activo">Clientes</a>
-    <a routerLink="/categorias" routerLinkActive="activo">Categorías</a>
-    <a routerLink="/reservas" routerLinkActive="activo">Reservas</a>
-    <a routerLink="/reservas/nueva" routerLinkActive="activo" class="destacado">+ Nueva reserva</a>
-  </nav>
+<header class="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+    <h1 class="text-lg font-bold tracking-tight text-slate-800">
+      Sistema de Reserva de Libros — Biblioteca
+    </h1>
+    <nav class="flex flex-wrap items-center gap-1 text-sm">
+      <a
+        routerLink="/libros"
+        routerLinkActive="activo"
+        class="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+        >Libros</a
+      >
+      <a
+        routerLink="/clientes"
+        routerLinkActive="activo"
+        class="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+        >Clientes</a
+      >
+      <a
+        routerLink="/categorias"
+        routerLinkActive="activo"
+        class="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+        >Categorías</a
+      >
+      <a
+        routerLink="/reservas"
+        routerLinkActive="activo"
+        class="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+        >Reservas</a
+      >
+      <a
+        routerLink="/reservas/nueva"
+        routerLinkActive="activo"
+        class="ml-1 rounded-full bg-emerald-600 px-3 py-1.5 font-medium text-white transition hover:bg-emerald-700"
+        >+ Nueva reserva</a
+      >
+    </nav>
+  </div>
 </header>
 
-<main>
+<main class="mx-auto w-full max-w-6xl px-4 py-8">
   <router-outlet />
 </main>
 
-<footer>
-  Trabajo final — Curso Java AI Full Stack (MITOCODE) ·
-  <a href="https://github.com/" target="_blank" rel="noopener">Repositorio</a>
+<footer class="border-t border-slate-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-5 text-center text-sm text-slate-500">
+    Trabajo final — Curso Java AI Full Stack (MITOCODE) ·
+    <a
+      href="https://github.com/natafmc/Final_Curso_Java_AI_Full_Stack"
+      target="_blank"
+      rel="noopener"
+      class="font-medium text-emerald-700 hover:underline"
+      >Repositorio</a
+    >
+  </div>
 </footer>

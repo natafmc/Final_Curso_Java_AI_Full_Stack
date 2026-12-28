@@ -1,11 +1,12 @@
-<h2>Reservas registradas</h2>
+<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+  <h2 class="text-2xl font-bold text-slate-800">Reservas registradas</h2>
 
-@if (error()) { <p class="alerta error">{{ error() }}</p> }
-
-<div class="filtros">
-  <label>
+  <label class="flex items-center gap-2 text-sm text-slate-600">
     Filtrar por cliente:
-    <select [formControl]="filtroCliente">
+    <select
+      [formControl]="filtroCliente"
+      class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+    >
       <option value="todos">Todos los clientes</option>
       @for (c of clientes(); track c.id) {
         <option [ngValue]="c.id">{{ c.nombres }} {{ c.apellidos }} — {{ c.cedula }}</option>
@@ -14,33 +15,52 @@
   </label>
 </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Fecha</th>
-      <th>Cliente</th>
-      <th>Libros reservados</th>
-      <th>Cantidad</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (r of reservas(); track r.id) {
-      <tr>
-        <td>{{ r.id }}</td>
-        <td>{{ r.fechaReserva }}</td>
-        <td>{{ r.cliente.nombres }} {{ r.cliente.apellidos }}<br /><small>{{ r.cliente.cedula }}</small></td>
-        <td>
-          <ul class="lista-libros">
-            @for (d of r.detalles; track d.id) {
-              <li>{{ d.libro.titulo }} — {{ d.libro.autor }}</li>
-            }
-          </ul>
-        </td>
-        <td>{{ r.detalles.length }}</td>
-      </tr>
-    } @empty {
-      <tr><td colspan="5">No hay reservas registradas.</td></tr>
-    }
-  </tbody>
-</table>
+@if (error()) {
+  <p class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700 ring-1 ring-inset ring-red-200">
+    {{ error() }}
+  </p>
+}
+
+<div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+        <tr>
+          <th class="px-5 py-3">ID</th>
+          <th class="px-5 py-3">Fecha</th>
+          <th class="px-5 py-3">Cliente</th>
+          <th class="px-5 py-3">Libros reservados</th>
+          <th class="px-5 py-3">Cantidad</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        @for (r of reservas(); track r.id) {
+          <tr class="transition hover:bg-slate-50">
+            <td class="px-5 py-3 text-slate-500">{{ r.id }}</td>
+            <td class="px-5 py-3 whitespace-nowrap text-slate-600">{{ r.fechaReserva }}</td>
+            <td class="px-5 py-3">
+              <span class="font-medium text-slate-800">{{ r.cliente.nombres }} {{ r.cliente.apellidos }}</span>
+              <small class="block text-slate-500">{{ r.cliente.cedula }}</small>
+            </td>
+            <td class="px-5 py-3">
+              <ul class="list-inside list-disc text-slate-600">
+                @for (d of r.detalles; track d.id) {
+                  <li>{{ d.libro.titulo }} — {{ d.libro.autor }}</li>
+                }
+              </ul>
+            </td>
+            <td class="px-5 py-3">
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
+                {{ r.detalles.length }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="px-5 py-8 text-center text-slate-400">No hay reservas registradas.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

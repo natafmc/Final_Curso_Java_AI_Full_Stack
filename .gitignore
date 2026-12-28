@@ -11,6 +11,7 @@ frontend/dist/
 frontend/.angular/
 frontend/.sass-cache/
 frontend/coverage/
+frontend/test-results/
 npm-debug.log*
 
 # ---- Secrets / entorno (NUNCA subir) ----
