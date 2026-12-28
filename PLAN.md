@@ -160,7 +160,7 @@ TAREA_IA/
 - [ ] Smoke test de la UI en navegador (`ng serve` + flujo completo por pantalla).
 - [x] Cambio a Supabase (variables locales con connection string real) — E2E 22/22 PASS en la nube.
 - [x] Revisión final de `.gitignore` + búsqueda de secretos antes de cada commit.
-- [x] Repo **público** (GitHub): https://github.com/patoCode/TAREA_IA — el envío del enlace a `cursos@mitocodenetwork.com` lo realiza el estudiante (prohibido enviar desde el asistente).
+- [x] Repo **público** (GitHub): https://github.com/natafmc/Final_Curso_Java_AI_Full_Stack — el envío del enlace a `cursos@mitocodenetwork.com` lo realiza el estudiante (prohibido enviar desde el asistente).
 
 ---
 
