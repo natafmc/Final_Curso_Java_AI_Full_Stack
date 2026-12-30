@@ -97,6 +97,7 @@ El API queda en `http://localhost:8080`.
 | POST | `/api/reservas` | Registra una reserva (cliente + ≥1 libros) |
 | GET | `/api/reservas` | Lista reservas (fecha, cliente, libros) |
 | GET | `/api/reservas/cliente/{id}` | Reservas de un cliente |
+| PUT | `/api/reservas/{id}/devolver` | **Milla extra:** devuelve libros de una reserva activa (marca `DEVUELTA`, libros vuelven a `disponible`) |
 
 ---
 
@@ -121,11 +122,12 @@ cd frontend && npm test       # tests de Angular
 
 Los tests del backend usan **H2 en memoria** (perfil `test`) y no requieren Supabase.
 
-Estado: **backend 13/13 ✔** · **frontend 2/2 ✔** (vitest).
+Estado: **backend 19/19 ✔** (incluye 6 tests de devolución) · **frontend 2/2 ✔** (vitest).
 
 ## 5. Especificaciones y Agentes de IA
 
 - **Spec:** [`docs/specs/spec-reserva.md`](docs/specs/spec-reserva.md) — contrato del registro de reservas, creada *antes* de implementar la funcionalidad.
+- **Spec:** [`docs/specs/spec-devolucion.md`](docs/specs/spec-devolucion.md) — **milla extra:** contrato de la devolución de libros (`PUT /api/reservas/{id}/devolver`).
 - **Agente:** [`docs/agents/backend-reviewer-agent.md`](docs/agents/backend-reviewer-agent.md) — agente de revisión del backend con rol, convenciones y checklist.
 
 ## 6. Caso de uso rápido

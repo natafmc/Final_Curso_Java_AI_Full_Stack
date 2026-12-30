@@ -37,4 +37,10 @@ public class ReservaController {
     public List<ReservaResponse> listarPorCliente(@PathVariable Long clienteId) {
         return reservaService.listarPorCliente(clienteId);
     }
+
+    /** Devuelve los libros de una reserva activa (milla extra: devolución de libros). */
+    @PutMapping("/{id}/devolver")
+    public ReservaResponse devolver(@PathVariable Long id) {
+        return reservaService.devolver(id);
+    }
 }

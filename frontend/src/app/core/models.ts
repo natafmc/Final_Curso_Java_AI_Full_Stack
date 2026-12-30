@@ -45,6 +45,8 @@ export interface DetalleReserva {
 export interface Reserva {
   id: number;
   fechaReserva: string;
+  fechaDevolucion?: string;
+  estado: 'ACTIVA' | 'DEVUELTA';
   cliente: Cliente;
   detalles: DetalleReserva[];
 }

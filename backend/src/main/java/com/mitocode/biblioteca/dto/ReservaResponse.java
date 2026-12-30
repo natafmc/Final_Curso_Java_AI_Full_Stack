@@ -6,6 +6,8 @@ import java.util.List;
 public record ReservaResponse(
         Long id,
         LocalDate fechaReserva,
+        LocalDate fechaDevolucion,
+        String estado,
         ClienteResumen cliente,
         List<DetalleReservaResponse> detalles
 ) {

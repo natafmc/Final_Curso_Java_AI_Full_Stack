@@ -23,4 +23,10 @@ export class ReservaService extends ApiService {
     return this.http.get<Reserva[]>(`${this.baseUrl}/reservas/cliente/${clienteId}`)
       .pipe(catchError(this.handleError));
   }
+
+  /** Devuelve los libros de una reserva activa (PUT /api/reservas/{id}/devolver). */
+  devolver(reservaId: number) {
+    return this.http.put<Reserva>(`${this.baseUrl}/reservas/${reservaId}/devolver`, null)
+      .pipe(catchError(this.handleError));
+  }
 }

@@ -2,7 +2,9 @@ package com.mitocode.biblioteca.controller;
 
 import com.mitocode.biblioteca.dto.ReservaRequest;
 import com.mitocode.biblioteca.dto.ReservaResponse;
+import com.mitocode.biblioteca.exception.BusinessException;
 import com.mitocode.biblioteca.exception.GlobalExceptionHandler;
+import com.mitocode.biblioteca.exception.ResourceNotFoundException;
 import com.mitocode.biblioteca.service.ReservaService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -16,7 +18,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -46,6 +50,8 @@ class ReservaControllerTest {
         ReservaResponse response = new ReservaResponse(
                 10L,
                 LocalDate.now(),
+                null,
+                "ACTIVA",
                 new ReservaResponse.ClienteResumen(1L, "Ana", "Pérez", "1712345678", "ana@mail.com"),
                 List.of(new ReservaResponse.DetalleReservaResponse(
                         100L, new ReservaResponse.LibroResumen(3L, "Clean Code", "R. Martin", "9780132350884", false))));
@@ -125,5 +131,47 @@ class ReservaControllerTest {
                                 """))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors").exists());
+    }
+
+    // ---- Tests de devolución (milla extra) ----
+
+    @Test
+    void devolverReservaActiva_Devuelve200_Y_EstadoDevuelta() throws Exception {
+        ReservaResponse response = new ReservaResponse(
+                10L,
+                LocalDate.of(2026, 12, 28),
+                LocalDate.of(2026, 12, 30),
+                "DEVUELTA",
+                new ReservaResponse.ClienteResumen(1L, "Ana", "Pérez", "1712345678", "ana@mail.com"),
+                List.of(new ReservaResponse.DetalleReservaResponse(
+                        100L, new ReservaResponse.LibroResumen(3L, "Clean Code", "R. Martin", "9780132350884", true))));
+        when(reservaService.devolver(10L)).thenReturn(response);
+
+        mockMvc.perform(put("/api/reservas/10/devolver"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(10))
+                .andExpect(jsonPath("$.estado").value("DEVUELTA"))
+                .andExpect(jsonPath("$.fechaDevolucion").value("2026-12-30"))
+                .andExpect(jsonPath("$.detalles[0].libro.disponible").value(true));
+    }
+
+    @Test
+    void devolverReservaInexistente_Devuelve404() throws Exception {
+        when(reservaService.devolver(99L))
+                .thenThrow(new ResourceNotFoundException("Reserva no encontrada: id=99"));
+
+        mockMvc.perform(put("/api/reservas/99/devolver"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404));
+    }
+
+    @Test
+    void devolverReservaYaDevuelta_Devuelve409() throws Exception {
+        when(reservaService.devolver(10L))
+                .thenThrow(new BusinessException("La reserva ya fue devuelta: id=10"));
+
+        mockMvc.perform(put("/api/reservas/10/devolver"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status").value(409));
     }
 }

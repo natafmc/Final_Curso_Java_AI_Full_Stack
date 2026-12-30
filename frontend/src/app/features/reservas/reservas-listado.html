@@ -29,8 +29,10 @@
           <th class="px-5 py-3">ID</th>
           <th class="px-5 py-3">Fecha</th>
           <th class="px-5 py-3">Cliente</th>
+          <th class="px-5 py-3">Estado</th>
           <th class="px-5 py-3">Libros reservados</th>
           <th class="px-5 py-3">Cantidad</th>
+          <th class="px-5 py-3 text-right">Acciones</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
@@ -43,6 +45,19 @@
               <small class="block text-slate-500">{{ r.cliente.cedula }}</small>
             </td>
             <td class="px-5 py-3">
+              <span
+                class="rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset"
+                [class.bg-emerald-100]="r.estado === 'ACTIVA'"
+                [class.text-emerald-700]="r.estado === 'ACTIVA'"
+                [class.ring-emerald-200]="r.estado === 'ACTIVA'"
+                [class.bg-slate-100]="r.estado === 'DEVUELTA'"
+                [class.text-slate-600]="r.estado === 'DEVUELTA'"
+                [class.ring-slate-200]="r.estado === 'DEVUELTA'"
+              >
+                {{ r.estado }}
+              </span>
+            </td>
+            <td class="px-5 py-3">
               <ul class="list-inside list-disc text-slate-600">
                 @for (d of r.detalles; track d.id) {
                   <li>{{ d.libro.titulo }} — {{ d.libro.autor }}</li>
@@ -53,6 +68,16 @@
               <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
                 {{ r.detalles.length }}
               </span>
+            </td>
+            <td class="px-5 py-3 text-right">
+              @if (r.estado === 'ACTIVA') {
+                <button
+                  (click)="devolver(r.id)"
+                  class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition shadow-sm"
+                >
+                  Devolver
+                </button>
+              }
             </td>
           </tr>
         } @empty {

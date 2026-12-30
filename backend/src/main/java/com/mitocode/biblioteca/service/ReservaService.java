@@ -82,6 +82,33 @@ public class ReservaService {
                 .stream().map(this::toResponse).toList();
     }
 
+    /**
+     * Devuelve los libros de una reserva activa: marca la reserva como DEVUELTA,
+     * registra la fecha de devolución y vuelve a poner disponible cada libro del detalle.
+     * Todo en una única transacción.
+     */
+    @Transactional
+    public ReservaResponse devolver(Long reservaId) {
+        Reserva reserva = reservaRepository.findById(reservaId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Reserva no encontrada: id=" + reservaId));
+
+        if (reserva.getEstado() == Reserva.Estado.DEVUELTA) {
+            throw new BusinessException("La reserva ya fue devuelta: id=" + reservaId);
+        }
+
+        reserva.setEstado(Reserva.Estado.DEVUELTA);
+        reserva.setFechaDevolucion(LocalDate.now());
+
+        for (DetalleReserva detalle : reserva.getDetalles()) {
+            Libro libro = detalle.getLibro();
+            libro.setDisponible(true);
+            libroRepository.save(libro);
+        }
+
+        return toResponse(reservaRepository.save(reserva));
+    }
+
     private ReservaResponse toResponse(Reserva reserva) {
         Cliente c = reserva.getCliente();
         List<ReservaResponse.DetalleReservaResponse> detalles = reserva.getDetalles().stream()
@@ -95,6 +122,8 @@ public class ReservaService {
         return new ReservaResponse(
                 reserva.getId(),
                 reserva.getFechaReserva(),
+                reserva.getFechaDevolucion(),
+                reserva.getEstado().name(),
                 new ReservaResponse.ClienteResumen(c.getId(), c.getNombres(), c.getApellidos(),
                         c.getCedula(), c.getEmail()),
                 detalles);

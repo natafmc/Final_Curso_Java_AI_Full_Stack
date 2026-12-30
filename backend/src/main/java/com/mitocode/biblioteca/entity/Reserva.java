@@ -9,12 +9,22 @@ import java.util.List;
 @Table(name = "reservas")
 public class Reserva {
 
+    public enum Estado {
+        ACTIVA,
+        DEVUELTA
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
     private LocalDate fechaReserva;
+
+    private LocalDate fechaDevolucion;
+
+    @Column(nullable = false)
+    private Estado estado = Estado.ACTIVA;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "cliente_id", nullable = false)
@@ -28,6 +38,12 @@ public class Reserva {
 
     public LocalDate getFechaReserva() { return fechaReserva; }
     public void setFechaReserva(LocalDate fechaReserva) { this.fechaReserva = fechaReserva; }
+
+    public LocalDate getFechaDevolucion() { return fechaDevolucion; }
+    public void setFechaDevolucion(LocalDate fechaDevolucion) { this.fechaDevolucion = fechaDevolucion; }
+
+    public Estado getEstado() { return estado; }
+    public void setEstado(Estado estado) { this.estado = estado; }
 
     public Cliente getCliente() { return cliente; }
     public void setCliente(Cliente cliente) { this.cliente = cliente; }

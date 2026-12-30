@@ -4,6 +4,7 @@ import com.mitocode.biblioteca.dto.ReservaRequest;
 import com.mitocode.biblioteca.dto.ReservaResponse;
 import com.mitocode.biblioteca.entity.Categoria;
 import com.mitocode.biblioteca.entity.Cliente;
+import com.mitocode.biblioteca.entity.DetalleReserva;
 import com.mitocode.biblioteca.entity.Libro;
 import com.mitocode.biblioteca.entity.Reserva;
 import com.mitocode.biblioteca.exception.BusinessException;
@@ -151,5 +152,58 @@ class ReservaServiceTest {
         when(clienteRepository.existsById(99L)).thenReturn(false);
 
         assertThrows(ResourceNotFoundException.class, () -> reservaService.listarPorCliente(99L));
+    }
+
+    // ---- Tests de devolución (milla extra) ----
+
+    @Test
+    void devolverReservaActiva_MarcaDevuelta_Y_LibrosDisponibles() {
+        Reserva reserva = new Reserva();
+        reserva.setId(10L);
+        reserva.setEstado(Reserva.Estado.ACTIVA);
+        reserva.setFechaReserva(LocalDate.of(2026, 12, 28));
+        reserva.setCliente(cliente);
+
+        DetalleReserva d1 = new DetalleReserva();
+        d1.setLibro(libro1); // disponible=false (simulado como reservado)
+        libro1.setDisponible(false);
+        reserva.addDetalle(d1);
+
+        when(reservaRepository.findById(10L)).thenReturn(Optional.of(reserva));
+        when(reservaRepository.save(any(Reserva.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(libroRepository.save(any(Libro.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        ReservaResponse response = reservaService.devolver(10L);
+
+        assertEquals(Reserva.Estado.DEVUELTA.name(), response.estado());
+        assertNotNull(response.fechaDevolucion());
+        assertEquals(LocalDate.now(), response.fechaDevolucion());
+        assertTrue(libro1.isDisponible()); // libro vuelve a disponible
+
+        // Verificó que se guardó la reserva con estado DEVUELTA
+        ArgumentCaptor<Reserva> captor = ArgumentCaptor.forClass(Reserva.class);
+        verify(reservaRepository).save(captor.capture());
+        assertEquals(Reserva.Estado.DEVUELTA, captor.getValue().getEstado());
+    }
+
+    @Test
+    void devolverReservaInexistente_Lanza404() {
+        when(reservaRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> reservaService.devolver(99L));
+    }
+
+    @Test
+    void devolverReservaYaDevuelta_Lanza409() {
+        Reserva reserva = new Reserva();
+        reserva.setId(10L);
+        reserva.setEstado(Reserva.Estado.DEVUELTA);
+
+        when(reservaRepository.findById(10L)).thenReturn(Optional.of(reserva));
+
+        BusinessException ex = assertThrows(BusinessException.class, () -> reservaService.devolver(10L));
+
+        assertTrue(ex.getMessage().contains("ya fue devuelta"));
+        verify(reservaRepository, never()).save(any());
     }
 }

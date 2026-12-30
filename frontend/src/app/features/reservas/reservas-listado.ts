@@ -48,4 +48,12 @@ export class ReservasListadoComponent implements OnInit {
       error: (msg) => this.error.set(msg),
     });
   }
+
+  /** Devuelve los libros de una reserva activa y actualiza el listado. */
+  devolver(reservaId: number): void {
+    this.reservaService.devolver(reservaId).subscribe({
+      next: () => this.cargar(this.filtroCliente.value ?? 'todos'),
+      error: (msg) => this.error.set(msg),
+    });
+  }
 }
