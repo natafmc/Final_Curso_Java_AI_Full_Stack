@@ -1,23 +1,23 @@
-<h2 class="mb-4 text-2xl font-bold text-slate-800">Nueva reserva</h2>
+<h2 class="mb-4 text-2xl font-bold text-[#5B1A03]">Nueva reserva</h2>
 
 @if (error()) {
-  <p class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700 ring-1 ring-inset ring-red-200">
+  <p class="mb-4 rounded-lg bg-[#c62828]/10 px-4 py-3 text-sm font-medium text-[#c62828] ring-1 ring-inset ring-[#c62828]/30">
     {{ error() }}
   </p>
 }
 @if (mensaje()) {
-  <p class="mb-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200">
+  <p class="mb-4 rounded-lg bg-[#2e7d32]/10 px-4 py-3 text-sm font-medium text-[#2e7d32] ring-1 ring-inset ring-[#2e7d32]/30">
     {{ mensaje() }}
   </p>
 }
 
 <form [formGroup]="form" (ngSubmit)="registrar()" class="max-w-3xl">
-  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+  <div class="rounded-xl border border-[#d4a373] bg-white p-5 shadow-sm">
     <label class="mb-4 block">
-      <span class="mb-1 block text-sm font-medium text-slate-700">Cliente *</span>
+      <span class="mb-1 block text-sm font-medium text-[#5B1A03]/80">Cliente *</span>
       <select
         formControlName="clienteId"
-        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+        class="w-full rounded-lg border border-[#d4a373] bg-white px-4 py-3 text-[#5B1A03] shadow-sm outline-none transition focus:border-[#EE7022] focus:ring-2 focus:ring-[#EE7022]/20"
       >
         <option [ngValue]="null" disabled>Seleccione un cliente</option>
         @for (c of clientes(); track c.id) {
@@ -26,11 +26,11 @@
       </select>
     </label>
 
-    <fieldset class="rounded-lg border border-slate-200 p-4">
-      <legend class="px-2 text-sm font-semibold text-slate-700">Libros disponibles *</legend>
+    <fieldset class="rounded-lg border border-[#d4a373] p-4">
+      <legend class="px-2 text-sm font-bold text-[#5B1A03]">Libros disponibles *</legend>
 
       @if (librosDisponibles().length === 0) {
-        <p class="rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-200">
+        <p class="rounded-lg bg-[#FFC15C]/20 px-3 py-2 text-xs font-medium text-[#5B1A03] ring-1 ring-inset ring-[#FFC15C]/30">
           No hay libros disponibles para reserva.
         </p>
       }
@@ -38,17 +38,17 @@
       <div class="mt-2 grid gap-2">
         @for (l of librosDisponibles(); track l.id) {
           <label
-            class="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 px-3 py-2.5 transition hover:border-emerald-300 hover:bg-emerald-50/50 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50"
+            class="flex cursor-pointer items-start gap-3 rounded-lg border border-[#d4a373] px-3 py-2.5 transition hover:border-[#EE7022] hover:bg-[#FFF4D2]/50 has-[:checked]:border-[#EE7022] has-[:checked]:bg-[#FFF4D2]/30"
           >
             <input
               type="checkbox"
               [checked]="estaSeleccionado(l.id)"
               (change)="alternarLibro(l.id, $any($event.target).checked)"
-              class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600"
+              class="mt-0.5 h-4 w-4 rounded border-[#d4a373] text-[#EE7022]"
             />
-            <span class="text-sm text-slate-700">
-              <strong class="font-semibold text-slate-800">{{ l.titulo }}</strong> — {{ l.autor }}
-              <small class="block text-slate-500">({{ l.categoria.nombre }} · ISBN {{ l.isbn }})</small>
+            <span class="text-sm text-[#5B1A03]/80">
+              <strong class="font-semibold text-[#5B1A03]">{{ l.titulo }}</strong> — {{ l.autor }}
+              <small class="block text-[#5B1A03]/50">({{ l.categoria.nombre }} · ISBN {{ l.isbn }})</small>
             </span>
           </label>
         }
@@ -59,11 +59,11 @@
       <button
         type="submit"
         [disabled]="form.invalid"
-        class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+        class="rounded-lg bg-[#EE7022] px-4 py-3 text-[#FFF4D2] font-bold transition hover:bg-[#d95a15] disabled:cursor-not-allowed disabled:opacity-50 shadow-sm"
       >
         Registrar reserva
       </button>
-      <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
+      <span class="rounded-full bg-[#FFF4D2] px-3 py-1 text-xs font-bold text-[#5B1A03] ring-1 ring-inset ring-[#d4a373]">
         {{ (form.controls.libroIds.value ?? []).length }} libro(s) seleccionado(s)
       </span>
     </div>
@@ -71,15 +71,15 @@
 </form>
 
 @if (reservaCreada(); as reserva) {
-  <div class="mt-6 max-w-3xl rounded-xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
-    <h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-emerald-800">Reserva registrada</h3>
-    <p class="text-sm text-slate-700"><strong>Fecha:</strong> {{ reserva.fechaReserva }}</p>
-    <p class="text-sm text-slate-700">
+  <div class="mt-6 max-w-3xl rounded-xl border border-[#EE7022]/30 bg-[#FFF4D2]/30 p-5 shadow-sm">
+    <h3 class="mb-3 text-sm font-bold uppercase tracking-wide text-[#EE7022]">Reserva registrada</h3>
+    <p class="text-sm text-[#5B1A03]/80"><strong>Fecha:</strong> {{ reserva.fechaReserva }}</p>
+    <p class="text-sm text-[#5B1A03]/80">
       <strong>Cliente:</strong>
       {{ reserva.cliente.nombres }} {{ reserva.cliente.apellidos }} ({{ reserva.cliente.cedula }})
     </p>
-    <p class="mt-2 text-sm font-medium text-slate-700">Libros:</p>
-    <ul class="mt-1 list-inside list-disc text-sm text-slate-600">
+    <p class="mt-2 text-sm font-medium text-[#5B1A03]/80">Libros:</p>
+    <ul class="mt-1 list-inside list-disc text-sm text-[#5B1A03]/70">
       @for (d of reserva.detalles; track d.id) {
         <li>{{ d.libro.titulo }} — {{ d.libro.autor }}</li>
       }

@@ -1,11 +1,14 @@
 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-  <h2 class="text-2xl font-bold text-slate-800">Reservas registradas</h2>
+  <div>
+    <h2 class="text-2xl font-bold text-[#5B1A03]">Reservas registradas</h2>
+    <p class="text-sm text-[#5B1A03]/70">Consulta y gestiona las reservas de la biblioteca</p>
+  </div>
 
-  <label class="flex items-center gap-2 text-sm text-slate-600">
+  <label class="flex items-center gap-2 text-sm text-[#5B1A03]/80">
     Filtrar por cliente:
     <select
       [formControl]="filtroCliente"
-      class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+      class="rounded-lg border border-[#d4a373] bg-white px-3 py-2 text-sm shadow-sm outline-none transition focus:border-[#EE7022] focus:ring-2 focus:ring-[#EE7022]/20"
     >
       <option value="todos">Todos los clientes</option>
       @for (c of clientes(); track c.id) {
@@ -16,15 +19,15 @@
 </div>
 
 @if (error()) {
-  <p class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700 ring-1 ring-inset ring-red-200">
+  <p class="mb-4 rounded-lg bg-[#c62828]/10 px-4 py-3 text-sm font-medium text-[#c62828] ring-1 ring-inset ring-[#c62828]/30">
     {{ error() }}
   </p>
 }
 
-<div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+<div class="overflow-hidden rounded-xl border border-[#d4a373] bg-white shadow-sm">
   <div class="overflow-x-auto">
     <table class="w-full text-left text-sm">
-      <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+      <thead class="bg-[#FFF4D2] text-xs uppercase tracking-wide text-[#5B1A03]/70">
         <tr>
           <th class="px-5 py-3">ID</th>
           <th class="px-5 py-3">Fecha</th>
@@ -35,37 +38,37 @@
           <th class="px-5 py-3 text-right">Acciones</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-slate-100">
+      <tbody class="divide-y divide-[#d4a373]/30">
         @for (r of reservas(); track r.id) {
-          <tr class="transition hover:bg-slate-50">
-            <td class="px-5 py-3 text-slate-500">{{ r.id }}</td>
-            <td class="px-5 py-3 whitespace-nowrap text-slate-600">{{ r.fechaReserva }}</td>
+          <tr class="transition hover:bg-[#FFF4D2]/50">
+            <td class="px-5 py-3 text-[#5B1A03]/50">{{ r.id }}</td>
+            <td class="px-5 py-3 whitespace-nowrap text-[#5B1A03]/70">{{ r.fechaReserva }}</td>
             <td class="px-5 py-3">
-              <span class="font-medium text-slate-800">{{ r.cliente.nombres }} {{ r.cliente.apellidos }}</span>
-              <small class="block text-slate-500">{{ r.cliente.cedula }}</small>
+              <span class="font-medium text-[#5B1A03]">{{ r.cliente.nombres }} {{ r.cliente.apellidos }}</span>
+              <small class="block text-[#5B1A03]/50">{{ r.cliente.cedula }}</small>
             </td>
             <td class="px-5 py-3">
               <span
-                class="rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset"
-                [class.bg-emerald-100]="r.estado === 'ACTIVA' || !r.estado"
-                [class.text-emerald-700]="r.estado === 'ACTIVA' || !r.estado"
-                [class.ring-emerald-200]="r.estado === 'ACTIVA' || !r.estado"
-                [class.bg-slate-100]="r.estado === 'DEVUELTA'"
-                [class.text-slate-600]="r.estado === 'DEVUELTA'"
-                [class.ring-slate-200]="r.estado === 'DEVUELTA'"
+                class="rounded-full px-2.5 py-0.5 text-xs font-bold ring-1 ring-inset"
+                [class.bg-[#2e7d32]/20]="r.estado === 'ACTIVA' || !r.estado"
+                [class.text-[#2e7d32]]="r.estado === 'ACTIVA' || !r.estado"
+                [class.ring-[#2e7d32]/30]="r.estado === 'ACTIVA' || !r.estado"
+                [class.bg-[#5B1A03]/10]="r.estado === 'DEVUELTA'"
+                [class.text-[#5B1A03]]="r.estado === 'DEVUELTA'"
+                [class.ring-[#5B1A03]/30]="r.estado === 'DEVUELTA'"
               >
                 {{ r.estado || 'ACTIVA' }}
               </span>
             </td>
             <td class="px-5 py-3">
-              <ul class="list-inside list-disc text-slate-600">
+              <ul class="list-inside list-disc text-[#5B1A03]/70">
                 @for (d of r.detalles; track d.id) {
                   <li>{{ d.libro.titulo }} — {{ d.libro.autor }}</li>
                 }
               </ul>
             </td>
             <td class="px-5 py-3">
-              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
+              <span class="rounded-full bg-[#FFF4D2] px-2.5 py-0.5 text-xs font-bold text-[#5B1A03] ring-1 ring-inset ring-[#d4a373]">
                 {{ r.detalles.length }}
               </span>
             </td>
@@ -73,7 +76,7 @@
               @if (r.estado === 'ACTIVA' || !r.estado) {
                 <button
                   (click)="devolver(r.id)"
-                  class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition shadow-sm"
+                  class="bg-[#EE7022] text-[#FFF4D2] px-3 py-1.5 rounded-lg text-xs font-bold transition hover:bg-[#d95a15] shadow-sm"
                 >
                   Devolver
                 </button>
@@ -82,7 +85,7 @@
           </tr>
         } @empty {
           <tr>
-            <td colspan="5" class="px-5 py-8 text-center text-slate-400">No hay reservas registradas.</td>
+            <td colspan="7" class="px-5 py-8 text-center text-[#5B1A03]/50">No hay reservas registradas.</td>
           </tr>
         }
       </tbody>
