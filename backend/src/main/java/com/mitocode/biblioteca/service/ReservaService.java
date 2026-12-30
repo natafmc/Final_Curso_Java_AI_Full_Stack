@@ -123,7 +123,7 @@ public class ReservaService {
                 reserva.getId(),
                 reserva.getFechaReserva(),
                 reserva.getFechaDevolucion(),
-                reserva.getEstado().name(),
+                reserva.getEstado() != null ? reserva.getEstado().name() : "ACTIVA",
                 new ReservaResponse.ClienteResumen(c.getId(), c.getNombres(), c.getApellidos(),
                         c.getCedula(), c.getEmail()),
                 detalles);

@@ -24,6 +24,7 @@ public class Reserva {
     private LocalDate fechaDevolucion;
 
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private Estado estado = Estado.ACTIVA;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

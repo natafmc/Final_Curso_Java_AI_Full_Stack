@@ -47,14 +47,14 @@
             <td class="px-5 py-3">
               <span
                 class="rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset"
-                [class.bg-emerald-100]="r.estado === 'ACTIVA'"
-                [class.text-emerald-700]="r.estado === 'ACTIVA'"
-                [class.ring-emerald-200]="r.estado === 'ACTIVA'"
+                [class.bg-emerald-100]="r.estado === 'ACTIVA' || !r.estado"
+                [class.text-emerald-700]="r.estado === 'ACTIVA' || !r.estado"
+                [class.ring-emerald-200]="r.estado === 'ACTIVA' || !r.estado"
                 [class.bg-slate-100]="r.estado === 'DEVUELTA'"
                 [class.text-slate-600]="r.estado === 'DEVUELTA'"
                 [class.ring-slate-200]="r.estado === 'DEVUELTA'"
               >
-                {{ r.estado }}
+                {{ r.estado || 'ACTIVA' }}
               </span>
             </td>
             <td class="px-5 py-3">
@@ -70,7 +70,7 @@
               </span>
             </td>
             <td class="px-5 py-3 text-right">
-              @if (r.estado === 'ACTIVA') {
+              @if (r.estado === 'ACTIVA' || !r.estado) {
                 <button
                   (click)="devolver(r.id)"
                   class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition shadow-sm"
