@@ -44,11 +44,28 @@ DB_USER=postgres.<PROJECT-REF>
 DB_PASSWORD=<password>
 ```
 
+### URI usada en este proyecto
+
+Conexión verificada contra la base de datos del trabajo (Supabase, **Transaction pooler**):
+
+```
+DB_URL=jdbc:postgresql://aws-0-us-west-2.pooler.supabase.com:6543/postgres?sslmode=require&prepareThreshold=0
+DB_USER=postgres.qmibhtjxlmytktvtlpho
+DB_PASSWORD=<password>          # ⚠️ solo en tu entorno local — nunca se committea
+```
+
+- **Host (pooler):** `aws-0-us-west-2.pooler.supabase.com`
+- **Puerto:** `6543` (Transaction pooler; la direct connection usa `5432`)
+- **Base:** `postgres`
+- **Usuario:** `postgres.qmibhtjxlmytktvtlpho` (usuario `postgres.<PROJECT-REF>` propio del pooler)
+
+> ⚠️ La contraseña **no** está documentada en este repositorio ni en el historial de git: se pasa exclusivamente como variable de entorno `DB_PASSWORD` al ejecutar el backend.
+
 > ⚠️ Detalles importantes:
 > - En el **pooler** el usuario **no** es `postgres`, sino `postgres.<PROJECT-REF>` (ej: `postgres.qmibhtjxlmytktvtlpho`).
 > - El host del pooler **no se puede deducir de la región**: cópialo siempre del diálogo *Connect*.
 > - `prepareThreshold=0` desactiva prepared statements, que el pooler en modo transacción no soporta.
-> - La *direct connection* (`db..supabase.co`) es **IPv6-only** en el plan gratuito: si tu red no tiene IPv6, usa el pooler.
+> - La *direct connection* (`db.<PROJECT-REF>.supabase.co`) es **IPv6-only** en el plan gratuito: si tu red no tiene IPv6, usa el pooler.
 
 > ⚠️ **Nunca** subas estas credenciales al repositorio. Guárdalas solo en tu entorno local.
 
