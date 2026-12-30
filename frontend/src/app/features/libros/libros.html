@@ -63,16 +63,18 @@
       <button
         type="submit"
         [disabled]="form.invalid"
-        class="rounded-lg bg-[#EE7022] px-4 py-3 text-[#FFF4D2] font-bold transition hover:bg-[#d95a15] disabled:cursor-not-allowed disabled:opacity-50 shadow-sm"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-[#EE7022] px-4 py-3 text-[#FFF4D2] font-bold transition hover:bg-[#d95a15] disabled:cursor-not-allowed disabled:opacity-50 shadow-sm"
       >
+        <app-icon name="save" [size]="15" />
         Guardar
       </button>
       @if (editandoId() !== null) {
         <button
           type="button"
           (click)="cancelar()"
-          class="rounded-lg bg-[#FFF4D2] px-4 py-3 text-[#5B1A03] font-bold border border-[#d4a373] transition hover:bg-[#ffe5a8]"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-[#FFF4D2] px-4 py-3 text-[#5B1A03] font-bold border border-[#d4a373] transition hover:bg-[#ffe5a8]"
         >
+          <app-icon name="x" [size]="15" />
           Cancelar
         </button>
       }
@@ -122,15 +124,17 @@
                   <button
                     type="button"
                     (click)="editar(l)"
-                    class="rounded-lg px-3 py-1.5 text-xs font-bold text-[#EE7022] ring-1 ring-inset ring-[#EE7022]/30 transition hover:bg-[#EE7022]/10"
+                    class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-[#EE7022] ring-1 ring-inset ring-[#EE7022]/30 transition hover:bg-[#EE7022]/10"
                   >
+                    <app-icon name="pencil" [size]="13" />
                     Editar
                   </button>
                   <button
                     type="button"
                     (click)="eliminar(l.id)"
-                    class="rounded-lg px-3 py-1.5 text-xs font-bold text-[#c62828] ring-1 ring-inset ring-[#c62828]/30 transition hover:bg-[#c62828]/10"
+                    class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-[#c62828] ring-1 ring-inset ring-[#c62828]/30 transition hover:bg-[#c62828]/10"
                   >
+                    <app-icon name="trash" [size]="13" />
                     Eliminar
                   </button>
                 </div>

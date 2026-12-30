@@ -11,8 +11,9 @@
       y devuélvelos cuando ya no los necesites.
     </p>
     <a routerLink="/reservas/nueva" class="inline-flex items-center gap-2 rounded-lg bg-[#FFF4D2] px-5 py-3 font-bold text-[#5B1A03] transition hover:bg-[#FFC15C] shadow-md">
+      <app-icon name="plus" [size]="18" />
       Crear nueva reserva
-      <span class="text-sm">→</span>
+      <app-icon name="arrow-right" [size]="18" />
     </a>
   </div>
 </section>
@@ -37,16 +38,22 @@
       <p class="text-sm text-[#5B1A03]/70">Busca por título o autor</p>
     </div>
     <div class="flex w-full md:w-96 gap-2">
-      <input
-        [formControl]="busqueda"
-        placeholder="Título o autor…"
-        class="flex-1 rounded-lg border border-[#d4a373] bg-white px-4 py-3 text-[#5B1A03] shadow-sm outline-none transition focus:border-[#EE7022] focus:ring-2 focus:ring-[#EE7022]/20"
-      />
+      <div class="relative flex-1">
+        <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#5B1A03]/50">
+          <app-icon name="search" [size]="16" />
+        </span>
+        <input
+          [formControl]="busqueda"
+          placeholder="Título o autor…"
+          class="w-full rounded-lg border border-[#d4a373] bg-white pl-9 pr-4 py-3 text-[#5B1A03] shadow-sm outline-none transition focus:border-[#EE7022] focus:ring-2 focus:ring-[#EE7022]/20"
+        />
+      </div>
       <button
         type="button"
         (click)="busqueda.setValue('')"
-        class="rounded-lg bg-[#FFC15C] px-4 py-3 text-[#5B1A03] font-semibold transition hover:bg-[#eab04a]"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-[#FFC15C] px-4 py-3 text-[#5B1A03] font-semibold transition hover:bg-[#eab04a]"
       >
+        <app-icon name="x" [size]="15" />
         Limpiar
       </button>
     </div>
@@ -107,8 +114,9 @@
     </div>
     <button
       (click)="cargarReservasActivas()"
-      class="rounded-lg border border-[#d4a373] bg-[#FFF4D2] px-3 py-2 text-xs font-bold text-[#5B1A03] transition hover:bg-[#FFC15C]"
+      class="inline-flex items-center gap-1.5 rounded-lg border border-[#d4a373] bg-[#FFF4D2] px-3 py-2 text-xs font-bold text-[#5B1A03] transition hover:bg-[#FFC15C]"
     >
+      <app-icon name="refresh" [size]="14" />
       Refrescar
     </button>
   </div>
@@ -144,8 +152,9 @@
               <td class="px-5 py-3 text-right">
                 <button
                   (click)="devolver(r.id)"
-                  class="rounded-lg bg-[#EE7022] px-3 py-1.5 text-[#FFF4D2] font-bold text-xs transition hover:bg-[#d95a15] shadow-sm"
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-[#EE7022] px-3 py-1.5 text-[#FFF4D2] font-bold text-xs transition hover:bg-[#d95a15] shadow-sm"
                 >
+                  <app-icon name="return" [size]="14" />
                   Devolver
                 </button>
               </td>

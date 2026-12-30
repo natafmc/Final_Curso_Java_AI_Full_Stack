@@ -2,10 +2,11 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CategoriaService } from '../../core/categoria.service';
 import { Categoria } from '../../core/models';
+import { IconComponent } from '../../shared/icon';
 
 @Component({
   selector: 'app-categorias',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, IconComponent],
   templateUrl: './categorias.html',
 })
 export class CategoriasComponent implements OnInit {

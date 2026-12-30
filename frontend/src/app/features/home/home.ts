@@ -1,8 +1,10 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { LibroService } from '../../core/libro.service';
 import { ReservaService } from '../../core/reserva.service';
 import { Libro, Reserva } from '../../core/models';
+import { IconComponent } from '../../shared/icon';
 
 /**
  * Página de inicio: Hero, buscador de libros y listado de reservas activas
@@ -10,7 +12,7 @@ import { Libro, Reserva } from '../../core/models';
  */
 @Component({
   selector: 'app-home',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink, IconComponent],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

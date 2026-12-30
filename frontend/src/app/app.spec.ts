@@ -26,6 +26,6 @@ describe('App', () => {
     const links = Array.from(compiled.querySelectorAll('nav a')).map((a) => a.textContent?.trim());
     expect(links).toContain('Libros');
     expect(links).toContain('Reservas');
-    expect(links).toContain('+ Nueva reserva');
+    expect(links).toContain('Nueva reserva');
   });
 });

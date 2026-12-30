@@ -3,6 +3,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ClienteService } from '../../core/cliente.service';
 import { ReservaService } from '../../core/reserva.service';
 import { Cliente, Reserva } from '../../core/models';
+import { IconComponent } from '../../shared/icon';
 
 /**
  * Listado de reservas: fecha, cliente y libros reservados.
@@ -10,7 +11,7 @@ import { Cliente, Reserva } from '../../core/models';
  */
 @Component({
   selector: 'app-reservas-listado',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, IconComponent],
   templateUrl: './reservas-listado.html',
 })
 export class ReservasListadoComponent implements OnInit {

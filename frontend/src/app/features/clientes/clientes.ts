@@ -2,10 +2,11 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ClienteService } from '../../core/cliente.service';
 import { Cliente } from '../../core/models';
+import { IconComponent } from '../../shared/icon';
 
 @Component({
   selector: 'app-clientes',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, IconComponent],
   templateUrl: './clientes.html',
 })
 export class ClientesComponent implements OnInit {

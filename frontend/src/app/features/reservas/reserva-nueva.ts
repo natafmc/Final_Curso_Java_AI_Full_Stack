@@ -4,6 +4,7 @@ import { ClienteService } from '../../core/cliente.service';
 import { LibroService } from '../../core/libro.service';
 import { ReservaService } from '../../core/reserva.service';
 import { Cliente, Libro, Reserva } from '../../core/models';
+import { IconComponent } from '../../shared/icon';
 
 /**
  * Pantalla para registrar una reserva: seleccionar un cliente
@@ -11,7 +12,7 @@ import { Cliente, Libro, Reserva } from '../../core/models';
  */
 @Component({
   selector: 'app-reserva-nueva',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, IconComponent],
   templateUrl: './reserva-nueva.html',
 })
 export class ReservaNuevaComponent implements OnInit {

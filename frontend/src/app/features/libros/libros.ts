@@ -3,10 +3,11 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { CategoriaService } from '../../core/categoria.service';
 import { LibroService } from '../../core/libro.service';
 import { Categoria, Libro } from '../../core/models';
+import { IconComponent } from '../../shared/icon';
 
 @Component({
   selector: 'app-libros',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, IconComponent],
   templateUrl: './libros.html',
 })
 export class LibrosComponent implements OnInit {

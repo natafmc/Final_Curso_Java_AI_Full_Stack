@@ -1,39 +1,41 @@
 <header class="sticky top-0 z-20 border-b border-amber-200 bg-amber-50 shadow-sm">
   <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
     <a routerLink="/" class="flex items-center gap-2 text-xl font-bold tracking-tight text-[#5B1A03]">
-      <span class="rounded-full bg-[#EE7022] px-2 py-0.5 text-[#FFF4D2] text-xs font-bold">B</span>
+      <span class="flex items-center gap-1.5 rounded-full bg-[#EE7022] px-2 py-1 text-[#FFF4D2]">
+        <app-icon name="library" [size]="14" />
+      </span>
       <h1 class="text-xl font-bold tracking-tight text-[#5B1A03]">Sistema de Reserva de Libros — Biblioteca</h1>
     </a>
     <nav class="flex flex-wrap items-center gap-1 text-sm font-medium">
       <a
         routerLink="/libros"
         routerLinkActive="activo"
-        class="px-3 py-1.5 rounded-lg text-[#5B1A03] transition hover:bg-[#FFC15C] hover:text-[#5B1A03]"
-        >Libros</a
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[#5B1A03] transition hover:bg-[#FFC15C] hover:text-[#5B1A03]"
+        ><app-icon name="book" [size]="15" /> Libros</a
       >
       <a
         routerLink="/clientes"
         routerLinkActive="activo"
-        class="px-3 py-1.5 rounded-lg text-[#5B1A03] transition hover:bg-[#FFC15C] hover:text-[#5B1A03]"
-        >Clientes</a
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[#5B1A03] transition hover:bg-[#FFC15C] hover:text-[#5B1A03]"
+        ><app-icon name="users" [size]="15" /> Clientes</a
       >
       <a
         routerLink="/categorias"
         routerLinkActive="activo"
-        class="px-3 py-1.5 rounded-lg text-[#5B1A03] transition hover:bg-[#FFC15C] hover:text-[#5B1A03]"
-        >Categorías</a
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[#5B1A03] transition hover:bg-[#FFC15C] hover:text-[#5B1A03]"
+        ><app-icon name="tag" [size]="15" /> Categorías</a
       >
       <a
         routerLink="/reservas"
         routerLinkActive="activo"
-        class="px-3 py-1.5 rounded-lg text-[#5B1A03] transition hover:bg-[#FFC15C] hover:text-[#5B1A03]"
-        >Reservas</a
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[#5B1A03] transition hover:bg-[#FFC15C] hover:text-[#5B1A03]"
+        ><app-icon name="calendar" [size]="15" /> Reservas</a
       >
       <a
         routerLink="/reservas/nueva"
         routerLinkActive="activo"
-        class="ml-1 rounded-lg bg-[#EE7022] px-3 py-1.5 font-medium text-[#FFF4D2] transition hover:bg-[#d95a15]"
-        >+ Nueva reserva</a
+        class="ml-1 inline-flex items-center gap-1.5 rounded-lg bg-[#EE7022] px-3 py-1.5 font-medium text-[#FFF4D2] transition hover:bg-[#d95a15]"
+        ><app-icon name="plus" [size]="15" /> Nueva reserva</a
       >
     </nav>
   </div>

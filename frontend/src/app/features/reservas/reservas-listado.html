@@ -5,6 +5,7 @@
   </div>
 
   <label class="flex items-center gap-2 text-sm text-[#5B1A03]/80">
+    <app-icon name="users" [size]="15" />
     Filtrar por cliente:
     <select
       [formControl]="filtroCliente"
@@ -76,8 +77,9 @@
               @if (r.estado === 'ACTIVA' || !r.estado) {
                 <button
                   (click)="devolver(r.id)"
-                  class="bg-[#EE7022] text-[#FFF4D2] px-3 py-1.5 rounded-lg text-xs font-bold transition hover:bg-[#d95a15] shadow-sm"
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-[#EE7022] px-3 py-1.5 text-[#FFF4D2] font-bold text-xs transition hover:bg-[#d95a15] shadow-sm"
                 >
+                  <app-icon name="return" [size]="14" />
                   Devolver
                 </button>
               }
