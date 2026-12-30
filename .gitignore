@@ -3,7 +3,6 @@ backend/target/
 backend/.mvn/wrapper/maven-wrapper.jar
 *.class
 *.jar
-!frontend/**/angular.json
 
 # ---- Frontend (Angular / Node) ----
 frontend/node_modules/

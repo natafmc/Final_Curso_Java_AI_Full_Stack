@@ -30,10 +30,12 @@ Trabajo final del curso **Java AI Full Stack (MITOCODE)**: aplicación Full Stac
 - **Node.js 22+** y npm
 - Una cuenta [**Supabase**](https://supabase.com) (proyecto gratuito)
 
+---
+
 ## 1. Configurar la base de datos (Supabase)
 
 1. Crea un proyecto en Supabase.
-2. En el Dashboard, haz clic en **Connect** (arriba) → elige **Transaction pooler** y copia la URI. Se ve así:
+2. En el Dashboard, haz clic en **Connect** → elige **Transaction pooler** y copia la URI.
 3. Extrae los valores para las variables de entorno (ajusta `prepareThreshold=0`, requerido por el pooler en modo transacción):
 
 ```
@@ -42,11 +44,11 @@ DB_USER=postgres.<PROJECT-REF>
 DB_PASSWORD=<password>
 ```
 
-> ⚠️ Detalles importantes (verificado en producción):
+> ⚠️ Detalles importantes:
 > - En el **pooler** el usuario **no** es `postgres`, sino `postgres.<PROJECT-REF>` (ej: `postgres.qmibhtjxlmytktvtlpho`).
-> - El host del pooler **no se puede deducir de la región** (`[INDEX]` es un índice de clúster): cópialo siempre del diálogo *Connect*.
+> - El host del pooler **no se puede deducir de la región**: cópialo siempre del diálogo *Connect*.
 > - `prepareThreshold=0` desactiva prepared statements, que el pooler en modo transacción no soporta.
-> - La *direct connection* (`db.<ref>.supabase.co`) es **IPv6-only** en el plan gratuito: si tu red no tiene IPv6, usa el pooler.
+> - La *direct connection* (`db..supabase.co`) es **IPv6-only** en el plan gratuito: si tu red no tiene IPv6, usa el pooler.
 
 > ⚠️ **Nunca** subas estas credenciales al repositorio. Guárdalas solo en tu entorno local.
 
@@ -66,6 +68,8 @@ $env:DB_URL="jdbc:postgresql://localhost:5432/biblioteca"
 $env:DB_USER="postgres"
 $env:DB_PASSWORD="postgres"
 ```
+
+---
 
 ## 2. Ejecutar el backend
 
@@ -94,6 +98,8 @@ El API queda en `http://localhost:8080`.
 | GET | `/api/reservas` | Lista reservas (fecha, cliente, libros) |
 | GET | `/api/reservas/cliente/{id}` | Reservas de un cliente |
 
+---
+
 ## 3. Ejecutar el frontend
 
 ```bash
@@ -104,6 +110,8 @@ npm start
 
 Abre `http://localhost:4200` (el backend permite CORS desde este origen).
 
+---
+
 ## 4. Tests
 
 ```bash
@@ -113,12 +121,12 @@ cd frontend && npm test       # tests de Angular
 
 Los tests del backend usan **H2 en memoria** (perfil `test`) y no requieren Supabase.
 
-Estado: **backend 13/13 ✔** (contrato HTTP, validación anidada, servicio, contexto) · **frontend 2/2 ✔** (vitest).
+Estado: **backend 13/13 ✔** · **frontend 2/2 ✔** (vitest).
 
 ## 5. Especificaciones y Agentes de IA
 
-- **Spec:** [`docs/specs/spec-reserva.md`](docs/specs/spec-reserva.md) — contrato del registro de reservas, creada *antes* de implementar la funcionalidad (commit inicial del repo, previo al código).
-- **Agente:** [`docs/agents/backend-reviewer-agent.md`](docs/agents/backend-reviewer-agent.md) — agente de revisión del backend con rol, convenciones y checklist. Fue ejecutado durante el desarrollo: dictaminó *"aprobado con observaciones"* y sus 4 hallazgos fueron corregidos (`@Valid` en cascada en DTOs anidados, bloqueo pesimista contra la carrera de disponibilidad, mapeo 409/400/404 en el control global de excepciones).
+- **Spec:** [`docs/specs/spec-reserva.md`](docs/specs/spec-reserva.md) — contrato del registro de reservas, creada *antes* de implementar la funcionalidad.
+- **Agente:** [`docs/agents/backend-reviewer-agent.md`](docs/agents/backend-reviewer-agent.md) — agente de revisión del backend con rol, convenciones y checklist.
 
 ## 6. Caso de uso rápido
 
